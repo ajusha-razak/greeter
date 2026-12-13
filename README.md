@@ -62,4 +62,19 @@ Or run test discovery across the repository:
 ```bash
 python3 -m unittest discover
 ```
+
+## Triggering the Workflow Manually
+
+The **Run Tests** GitHub Actions workflow (`.github/workflows/tests.yml`) supports manual runs via the `workflow_dispatch` event.
+
+1. Open the **Actions** tab in the GitHub repository.
+2. Select **Run Tests** from the list of workflows in the left sidebar.
+3. Click **Run workflow**, choose the branch you want to run against, and click **Run workflow** to start the run.
+
+Alternatively, using the GitHub CLI:
+
+```bash
+gh workflow run tests.yml
+```
+
 [![Run Tests](https://github.com/ajusha-razak/greeter/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/ajusha-razak/greeter/actions/workflows/tests.yml)
