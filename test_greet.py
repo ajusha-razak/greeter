@@ -8,7 +8,7 @@ class TestGreet(unittest.TestCase):
     """Test cases for the greet function."""
 
     def test_greet_standard_name(self):
-        """Test greet with a standard name."""
+        
         self.assertEqual(greet("Alice"), "Hello, Alice!")
 
     def test_greet_world(self):

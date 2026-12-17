@@ -77,4 +77,19 @@ Alternatively, using the GitHub CLI:
 gh workflow run tests.yml
 ```
 
+## Email Notifications
+
+The **Run Tests** workflow (`.github/workflows/tests.yml`) sends an email notification via [`dawidd6/action-send-mail`](https://github.com/dawidd6/action-send-mail) whenever the linting (`pylint`) or unit test (`unittest`) step fails.
+
+To enable email notifications, configure the following **GitHub Secrets** in your repository (**Settings → Secrets and variables → Actions**):
+
+| Secret | Required | Description |
+| :--- | :--- | :--- |
+| `MAIL_USERNAME` | Yes | SMTP account username (e.g., your email address). |
+| `MAIL_PASSWORD` | Yes | SMTP password or provider-specific app password. |
+| `MAIL_TO` | No | Recipient email address(es), comma-separated (defaults to `MAIL_USERNAME`). |
+| `MAIL_FROM` | No | Sender address, e.g., `CI Bot <bot@example.com>` (defaults to `MAIL_USERNAME`). |
+| `MAIL_SERVER` | No | SMTP server hostname (defaults to `smtp.gmail.com`). |
+| `MAIL_PORT` | No | SMTP server port (defaults to `465`). |
+
 [![Run Tests](https://github.com/ajusha-razak/greeter/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/ajusha-razak/greeter/actions/workflows/tests.yml)

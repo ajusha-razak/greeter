@@ -25,9 +25,37 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run pylint
+        id: lint
         run: |
           pylint greet.py test_greet.py
 
       - name: Run tests
+        id: test
         run: |
           python -m unittest discover
+
+      - name: Send failure notification email
+        if: failure() && (steps.lint.outcome == 'failure' || steps.test.outcome == 'failure')
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: ${{ secrets.MAIL_SERVER || 'smtp.gmail.com' }}
+          server_port: ${{ secrets.MAIL_PORT || '465' }}
+          username: ${{ secrets.MAIL_USERNAME }}
+          password: ${{ secrets.MAIL_PASSWORD }}
+          subject: "CI Failure: ${{ github.repository }} (${{ github.ref_name }})"
+          to: ${{ secrets.MAIL_TO || secrets.MAIL_USERNAME }}
+          from: ${{ secrets.MAIL_FROM || secrets.MAIL_USERNAME }}
+          priority: high
+          body: |
+            The CI workflow failed for ${{ github.repository }}.
+
+            Branch: ${{ github.ref_name }}
+            Commit: ${{ github.sha }}
+            Triggered by: ${{ github.actor }}
+
+            Step results:
+            - Pylint: ${{ steps.lint.outcome }}
+            - Unit tests: ${{ steps.test.outcome }}
+
+            View workflow run:
+            ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
