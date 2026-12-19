@@ -77,6 +77,24 @@ Alternatively, using the GitHub CLI:
 gh workflow run tests.yml
 ```
 
+## Test Results Artifacts
+
+The **Run Tests** workflow (`.github/workflows/tests.yml`) captures verbose `unittest` output (`python -m unittest discover -v`) in `test-results.txt` and uploads it as an artifact named `test-results` using [`actions/upload-artifact`](https://github.com/actions/upload-artifact).
+
+The artifact is uploaded whenever the unit test step completes (both passing and failing runs). It is skipped if the run is cancelled or if the preceding `pylint` step fails before tests execute.
+
+To download the artifact from a completed run:
+
+1. Open the **Actions** tab in the GitHub repository and select a **Run Tests** workflow run.
+2. Scroll to the **Artifacts** section at the bottom of the run summary.
+3. Click **test-results** to download the archive containing `test-results.txt`.
+
+Alternatively, using the GitHub CLI:
+
+```bash
+gh run download <run-id> -n test-results
+```
+
 ## Email Notifications
 
 The **Run Tests** workflow (`.github/workflows/tests.yml`) sends an email notification via [`dawidd6/action-send-mail`](https://github.com/dawidd6/action-send-mail) whenever the linting (`pylint`) or unit test (`unittest`) step fails.
